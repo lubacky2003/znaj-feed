@@ -1,0 +1,334 @@
+# =====================================================================
+#  znaj.org - новини Києва, України та світу
+#  Один спільний фід: однакова новина з різних сайтів потрапляє лише раз.
+#  Назви категорій мають збігатися з картою в mu-plugin site-feed-cats.php
+# =====================================================================
+
+feed:
+  title: "Знай - стрічка новин"
+  link: "https://znaj.org/"
+  description: "Зведена стрічка новин Києва, України та світу"
+  language: "uk"
+  timezone: "Europe/Kyiv"
+  ttl: 10
+  output: "news_feed.xml"
+  self_url: "https://lubacky2003.github.io/znaj-feed/news_feed.xml"
+  max_items: 400
+  max_age_hours: 36
+  run_budget_sec: 480
+  dedup:
+    enabled: true
+    window_hours: 36
+    title_threshold: 0.6
+    text_threshold: 0.3
+    entity_title_threshold: 0.25
+
+defaults:
+  enabled: true
+  type: rss
+  max_items: 20
+  full_text: true
+  content_selector: ""
+  # --- що вирізати зі статті (діє на всі джерела) ---
+  remove_selectors: ["[class*='related']", "[class*='share']", "[class*='promo']", "[class*='subscribe']",
+                     "[class*='author']", "[class*='tags']", "[class*='comment']", "[class*='banner']",
+                     "[class*='advert']", "[id*='taboola']", "[class*='outbrain']", "[class*='newsletter']",
+                     ".adsbygoogle", "ins", "figure.ad"]
+  # все, що йде ПІСЛЯ такого заголовка/рядка, відрізається (блоки схожих новин унизу)
+  cut_after:
+    - "Читайте також"
+    - "Читайте більше"
+    - "Читайте ще"
+    - "Дивіться також"
+    - "Схожі новини"
+    - "Схожі статті"
+    - "Інші новини"
+    - "Більше новин"
+    - "Новини за темою"
+    - "Популярне"
+    - "Найпопулярніше"
+    - "Останні новини"
+    - "Теги"
+    - "Теґи"
+    - "Читайте также"
+    - "Похожие новости"
+    - "Related"
+    - "Related Articles"
+    - "Related News"
+    - "Read more"
+    - "Read More"
+    - "More on this story"
+    - "Next Up"
+    - "You may also like"
+    - "Most read"
+    - "Most Popular"
+    - "Recommended"
+    - "Leggi anche"
+    - "Potrebbe interessarti"
+    - "Lee también"
+    - "Te puede interesar"
+    - "Más noticias"
+    - "Mehr zum Thema"
+    - "Auch interessant"
+    - "Das könnte Sie auch interessieren"
+    - "À lire aussi"
+    - "Lire aussi"
+    - "Sur le même sujet"
+  # абзаци з цими фразами видаляються
+  strip_phrases:
+    - "Telegram"
+    - "Телеграм"
+    - "WhatsApp"
+    - "Viber"
+    - "Підписуйтесь"
+    - "Підписуйтеся"
+    - "Читайте нас"
+    - "Приєднуйтесь"
+    - "Слідкуйте за"
+    - "Follow us"
+    - "Sign up"
+    - "newsletter"
+    - "Subscribe"
+    - "Download the app"
+    - "Getty Images"
+    - "Фото:"
+    - "Фото -"
+    - "Джерело фото"
+    - "Iscriviti"
+    - "Suscríbete"
+    - "Abonnez-vous"
+    - "Newsletter"
+    - "Запрошуємо приєдн"
+    - "Позначки:"
+    - "Позначка:"
+    - "Читайте більше новин"
+    - "Дивіться також інші матеріали"
+    - "Нагадаємо, раніше наш ресурс"
+    - "Для детальнішого ознайомлення з темою"
+    - "УСІ ВИПУСКИ НОВИН"
+    - "Автор матеріалу"
+    - "Читай також"
+    - "Фото ілюстративне"
+  strip_regex: []
+  remove_link_blocks: true      # абзаци/списки лише з посилань (блоки "читайте також" усередині тексту)
+  remove_captions: true         # підписи до фото, автори фото
+  unwrap_internal_links: true   # посилання на інші статті сайту-джерела -> звичайний текст
+  # картинки, які не потрапляють у фід (логотипи, аватари, іконки, шаблони)
+  exclude_image_patterns: ["logo", "avatar", "profile", "author", "icon", "sprite", "placeholder",
+                           "pixel", "banner", "widget", "template", "_gsc_", "\\.svg", "\\.gif", "1x1", "emoji", "store/"]
+  junk_class_patterns: []       # додаткові regex для класів службових блоків
+  # фрагменти тексту, що вирізаються (згадки сайту-джерела). Для кожного джерела можна додати свої.
+  remove_text_regex:
+    - "[,(-–—]?\\s*(повідомляє|пише|передає|інформує|за даними|з посиланням на)\\s+(видання|сайт|портал|кореспондент)\\s*[^.,;)]*[)]?"
+  include_keywords: []
+  exclude_keywords: []
+  exclude_url_patterns: ["ukr\\.net/", "news\\.google\\.", "/goroskop", "/horoscope", "/astrology/", "/video/", "/video-", "/videos/", "/photo/", "betting", "/paris-sportifs/", "/live/", "/live-blog/", "/liveblog/", "/online/", "/podcast", "/gallery/"]
+  min_text_length: 300
+  categories: []
+  links_nofollow: true
+  remove_links: false
+  timeout: 20
+  delay: 0.5
+
+
+rules:
+  # міста: спрацьовує на "у Києві", "Київщина" тощо (а не на "Київ заявив")
+  regions: &regions
+    - category: ["Регіони", "Біла Церква"]
+      keywords: ["у Білій Церкві", "в Білій Церкві", "Білоцерків"]
+    - category: ["Регіони", "Вишневе"]
+      keywords: ["у Вишневому", "в Вишневому"]
+    - category: ["Регіони", "Київ"]
+      keywords: ["у Києві", "в Києві", "Київщин", "києвлян", "КМДА", "Кличко", "столичн"]
+    - category: ["Регіони", "Дніпро"]
+      keywords: ["у Дніпрі", "в Дніпрі", "Дніпропетровщин", "Філатов"]
+    - category: ["Регіони", "Одеса"]
+      keywords: ["в Одесі", "у Одесі", "Одещин", "одесит"]
+    - category: ["Регіони", "Львів"]
+      keywords: ["у Львові", "в Львові", "Львівщин", "львів'ян", "львівʼян", "Садовий"]
+    - category: ["Регіони", "Харків"]
+      keywords: ["у Харкові", "в Харкові", "Харківщин", "харків'ян", "харківʼян", "Терехов"]
+    - category: ["Регіони", "Черкаси"]
+      keywords: ["у Черкасах", "в Черкасах", "Черкащин"]
+    - category: ["Регіони", "Чернігів"]
+      keywords: ["у Чернігові", "в Чернігові", "Чернігівщин"]
+    - category: ["Регіони", "Кропивницький"]
+      keywords: ["у Кропивницькому", "в Кропивницькому", "Кіровоградщин"]
+    - category: ["Регіони", "Чернівці"]
+      keywords: ["у Чернівцях", "в Чернівцях", "Буковин"]
+    - category: ["Регіони", "Івано-Франківськ"]
+      keywords: ["в Івано-Франківську", "у Івано-Франківську", "Прикарпатт", "Франківщин"]
+  sport: &sport
+    - category: ["Спорт", "Формула-1"]
+      keywords: ["Формула-1", "Формули-1", "Формулі-1", "Ф1", "Гран-прі"]
+    - category: ["Спорт", "Теніс"]
+      keywords: ["теніс", "WTA", "ATP", "Світоліна", "Костюк", "Ястремська", "Калініна"]
+    - category: ["Спорт", "Футбол"]
+      keywords: ["футбол", "УПЛ", "Ліга чемпіонів", "Ліги чемпіонів", "Ребров", "Шахтар", "Динамо"]
+
+sources:
+
+  # ============== СВІТОВІ НОВИНИ (перенесено з кампаній) ==============
+  - id: eurointegration
+    name: "Європейська правда"
+    url: "https://www.eurointegration.com.ua/rss/"
+    categories: ["Світові новини"]
+    max_items: 20
+
+  - id: ukrinform_world
+    name: "Укрінформ Світ"
+    url: "https://www.ukrinform.ua/rss/rubric-world"
+    categories: ["Світові новини"]
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  # ---- зарубіжні (NAP перекладає) ----
+  - id: bbc_world
+    name: "BBC World (EN)"
+    url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    categories: ["Світові новини"]
+    max_items: 10
+    exclude_url_patterns: ["/sport/", "/av/", "/videos/"]
+
+  # ============== КИЇВ ТА РЕГІОНИ ==============
+  # rss.app (перенесено): це збірки з різних сайтів, свій сайт і ukr.net відкидаються
+  - id: rssapp_kyiv1
+    name: "rss.app Новини Київ 1"
+    url: "https://rss.app/feeds/tB9MGCOBp0yP2oXc.xml"
+    categories: ["Регіони", "Київ"]
+    exclude_url_patterns: ["znaj\\.org", "sport\\.ua"]
+    exclude_keywords: ["відео", "LIVE", "пряма трансляція", "ТСН 1", "випуск новин"]
+    strip_phrases: ["Головні новини Києва"]
+
+  - id: rssapp_kyiv2
+    name: "rss.app Новини Київ 2"
+    url: "https://rss.app/feeds/tLDbn6C507U9jUfQ.xml"
+    categories: ["Регіони", "Київ"]
+    exclude_url_patterns: ["znaj\\.org", "sport\\.ua"]
+    exclude_keywords: ["відео", "LIVE", "пряма трансляція", "ТСН 1", "випуск новин"]
+    strip_phrases: ["Головні новини Києва"]
+
+  - id: hmarochos
+    name: "Хмарочос (Київ, місто)"
+    url: "https://hmarochos.kiev.ua/feed/"
+    categories: ["Суспільство"]
+    category_rules: [*regions]
+
+  - id: ukrinform_regions
+    name: "Укрінформ Регіони"
+    url: "https://www.ukrinform.ua/rss/rubric-regions"
+    categories: ["Регіони"]
+    category_rules: [*regions]
+    max_items: 30
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  # Українська правда: лише новини міст (решту відкидаємо - вона є в інших джерелах)
+  - id: pravda_cities
+    name: "Українська правда (міста)"
+    url: "https://www.pravda.com.ua/rss/"
+    category_rules: [*regions]
+    require_category: true
+    max_items: 30
+
+  # ============== УКРАЇНА: ПОЛІТИКА, ВІЙНА, ФІНАНСИ, СУСПІЛЬСТВО ==============
+  - id: ukrinform_politics
+    name: "Укрінформ Політика"
+    url: "https://www.ukrinform.ua/rss/rubric-polytics"
+    categories: ["Політика"]
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  - id: ukrinform_war
+    name: "Укрінформ Війна"
+    type: html
+    url: "https://www.ukrinform.ua/rubric-ato"
+    list: { link_regex: "/rubric-ato/\\d+-[^/]+\\.html$" }
+    categories: ["Війна"]
+    max_items: 15
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  - id: ukrinform_economy
+    name: "Укрінформ Економіка"
+    type: html
+    url: "https://www.ukrinform.ua/rubric-economy"
+    list: { link_regex: "/rubric-economy/\\d+-[^/]+\\.html$" }
+    categories: ["Фінанси"]
+    max_items: 15
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  - id: ukrinform_society
+    name: "Укрінформ Суспільство"
+    type: html
+    url: "https://www.ukrinform.ua/rubric-society"
+    list: { link_regex: "/rubric-society/\\d+-[^/]+\\.html$" }
+    categories: ["Суспільство"]
+    max_items: 15
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  # УНІАН: рубрика визначається за адресою статті, + місто за текстом
+  - id: unian
+    name: "УНІАН"
+    url: "https://rss.unian.net/site/news_ukr.rss"
+    max_items: 40
+    require_category: true
+    multi_category: true
+    exclude_url_patterns: ["/lite/", "/pogoda/", "/sport/"]
+    category_rules:
+      - { category: "Політика", url: ["unian\\.ua/politics/"] }
+      - { category: "Війна", url: ["unian\\.ua/war/"] }
+      - { category: "Фінанси", url: ["unian\\.ua/economics/"] }
+      - { category: "Світові новини", url: ["unian\\.ua/world/"] }
+      - { category: "Туризм", url: ["unian\\.ua/tourism/"] }
+      - { category: "Здоров'я", url: ["unian\\.ua/health/"] }
+      - { category: "IT-новини", url: ["unian\\.ua/(science|techno)/"] }
+      - { category: "Суспільство", url: ["unian\\.ua/society/"] }
+      - *regions
+
+  # ============== ОСВІТА ==============
+  - id: osvita
+    name: "Osvita.ua"
+    url: "https://osvita.ua/rss/news/"
+    categories: ["Освіта"]
+
+  - id: rssapp_zno
+    name: "rss.app ЗНО/НМТ (перенесено)"
+    url: "https://rss.app/feeds/tZaV7B9gkwbS1FBZ.xml"
+    categories: ["Освіта"]
+    exclude_url_patterns: ["znaj\\.(org|ua)", "osvita\\.ua", "dmkd\\.dp\\.ua"]
+
+  # ============== IT ==============
+  - id: dev_ua
+    name: "dev.ua"
+    url: "https://dev.ua/rss"
+    categories: ["IT-новини"]
+
+  - id: theverge
+    name: "The Verge (EN)"
+    url: "https://www.theverge.com/rss/index.xml"
+    categories: ["IT-новини"]
+    max_items: 10
+
+  # ============== СПОРТ ==============
+  - id: ukrinform_sports
+    name: "Укрінформ Спорт"
+    type: html
+    url: "https://www.ukrinform.ua/rubric-sports"
+    list: { link_regex: "/rubric-sports/\\d+-[^/]+\\.html$" }
+    categories: ["Спорт"]
+    category_rules: [*sport]
+    max_items: 15
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  # ============== колишні кампанії-чернетки (rss.app) - вимкнені ==============
+  # Увімкніть (enabled: true), якщо рубрика порожня.
+  - { id: rssapp_tourism1, name: "rss.app Туризм 1", url: "https://rss.app/feeds/tAHv3EUSYsWNKORm.xml", categories: ["Туризм"], enabled: false }
+  - { id: rssapp_tourism2, name: "rss.app Туризм 2", url: "https://rss.app/feeds/t9LPUfR2so142AmZ.xml", categories: ["Туризм"], enabled: false }
+  - { id: rssapp_life, name: "rss.app Життя", url: "https://rss.app/feeds/tRLehdQXABjqpoZT.xml", categories: ["Життя"], enabled: false }
+  - { id: rssapp_finance, name: "rss.app Фінанси", url: "https://rss.app/feeds/EoLcPgQHPzDrmyj2.xml", categories: ["Фінанси"], enabled: false }
+  - { id: rssapp_tennis, name: "rss.app Теніс", url: "https://rss.app/feeds/tfN5OMmaMjQQQLky.xml", categories: ["Спорт", "Теніс"], enabled: false }
+  - { id: rssapp_dnipro, name: "rss.app Дніпро", url: "https://rss.app/feeds/t5tA63UEGcBioNfi.xml", categories: ["Регіони", "Дніпро"], enabled: false }
