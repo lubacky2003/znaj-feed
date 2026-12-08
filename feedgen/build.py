@@ -62,7 +62,7 @@ UTC = timezone.utc
 STATE_VERSION = 4   # збільшити - і всі збережені новини перезберуться з новою очисткою
 MERGE_LIST_KEYS = {"strip_phrases", "strip_regex", "cut_after", "remove_selectors",
                    "exclude_image_patterns", "exclude_url_patterns", "junk_class_patterns",
-                   "remove_text_regex", "exclude_keywords"}
+                   "remove_text_regex", "exclude_keywords", "image_rewrite"}
 BUILTIN_DEFAULTS = {
     "enabled": True, "type": "rss", "max_items": 15, "full_text": True,
     "content_selector": "", "title_selector": "", "image_selector": "",
@@ -71,6 +71,10 @@ BUILTIN_DEFAULTS = {
     "exclude_keywords": [], "exclude_url_patterns": [], "min_text_length": 300,
     "categories": [], "links_nofollow": True, "remove_links": False,
     "timeout": 20, "delay": 0.5, "encoding": "",
+    # [regex, заміна] для URL картинок: просимо у CDN донора більшу версію (Discover хоче >=1200px)
+    "image_rewrite": [
+        [r"(static\.dw\.com/image/\d+)_(?:6|105|303|304|401|403|604|605)\.(jpg|jpeg|webp|png)", r"\1_606.\2"],
+    ],
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
 }
@@ -205,6 +209,12 @@ def load_config(path: Path) -> tuple[dict, list[dict]]:
         src["category_rules"] = flat
         sources.append(src)
     return feed, sources
+
+
+def rewrite_img(url: str, rules: list) -> str:
+    for pat, rep in rules or []:
+        url = re.sub(pat, rep, url)
+    return url
 
 
 # ---------------------------------------------------------------- listing
@@ -774,6 +784,10 @@ def process_source(src: dict, state: dict, rejected: dict, fetcher: Fetcher,
         images = list(art["images"])
         if entry.get("image") and entry["image"] not in images:
             images.insert(0, urljoin(entry["link"], entry["image"]))
+        if src.get("image_rewrite"):
+            rw = src["image_rewrite"]
+            images = list(dict.fromkeys(rewrite_img(u, rw) for u in images))
+            content = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)', lambda m: m.group(1) + rewrite_img(m.group(2), rw), content)
 
         fp = fingerprint(art["title"] or entry["title"], content)
         if dedup.get("enabled", True):
