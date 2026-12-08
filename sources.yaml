@@ -311,6 +311,9 @@ sources:
     url: "https://www.theverge.com/rss/index.xml"
     categories: ["IT-новини"]
     max_items: 10
+    # знижки, подарункові гайди, огляди-підбірки - не новини, шкодять Discover
+    exclude_url_patterns: ["/deals/", "/gift-guide", "/good-deals/", "/buying-guide", "/best-", "/how-to/", "/podcast"]
+    exclude_keywords: ["% off", "lowest price", "all-time low", "Black Friday", "Cyber Monday", "gift guide", "Gift Guide", "best gifts", "on sale for", "Verge Deals", "deal alert"]
 
   # ============== СПОРТ ==============
   - id: ukrinform_sports
