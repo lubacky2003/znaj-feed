@@ -1,0 +1,25 @@
+{
+ "time": "2026-12-12T23:20:41.845327+02:00",
+ "added": {
+  "eurointegration": 0,
+  "ukrinform_world": 0,
+  "bbc_world": 0,
+  "rssapp_kyiv1": 2,
+  "rssapp_kyiv2": 0,
+  "hmarochos": 1,
+  "ukrinform_regions": 0,
+  "pravda_cities": 0,
+  "ukrinform_politics": 0,
+  "ukrinform_war": 0,
+  "ukrinform_economy": 0,
+  "ukrinform_society": 0,
+  "unian": 0,
+  "osvita": 4,
+  "rssapp_zno": 0,
+  "dev_ua": 6,
+  "theverge": 0,
+  "ukrinform_sports": 0
+ },
+ "duplicates": 0,
+ "total": 400
+}
