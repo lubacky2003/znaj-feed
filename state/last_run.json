@@ -1,0 +1,25 @@
+{
+ "time": "2026-12-26T20:58:20.053951+02:00",
+ "added": {
+  "eurointegration": 0,
+  "ukrinform_world": 4,
+  "bbc_world": 3,
+  "rssapp_kyiv1": "error: 404 Client Error: Not Found for url: https://rss.app/feeds/tB9MGCOBp0yP2oXc.xml",
+  "rssapp_kyiv2": "error: 404 Client Error: Not Found for url: https://rss.app/feeds/tLDbn6C507U9jUfQ.xml",
+  "hmarochos": 0,
+  "ukrinform_regions": 6,
+  "pravda_cities": 3,
+  "ukrinform_politics": 1,
+  "ukrinform_war": 4,
+  "ukrinform_economy": 1,
+  "ukrinform_society": 1,
+  "unian": 11,
+  "osvita": 0,
+  "rssapp_zno": "error: 404 Client Error: Not Found for url: https://rss.app/feeds/tZaV7B9gkwbS1FBZ.xml",
+  "dev_ua": 1,
+  "theverge": 0,
+  "ukrinform_sports": 0
+ },
+ "duplicates": 4,
+ "total": 342
+}
